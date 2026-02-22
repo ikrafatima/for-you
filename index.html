@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ramadan Kareem</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+
+  margin:0;
+
+  font-family:'Poppins',sans-serif;
+
+  background:radial-gradient(circle at top,#1c3f5c,#0f2233 70%);
+
+  background-size:200% 200%;
+
+  animation:gradientShift 15s ease infinite;
+
+  color:white;
+
+  text-align:center;
+
+  overflow-x:hidden;
+
+  transition:1s ease;
+
+  position:relative;
+
+}
+
+@keyframes gradientShift{
+
+  0%,100%{background-position:0% 50%;}
+
+  50%{background-position:100% 50%;}
+
+}
+
+canvas{position:fixed;top:0;left:0;z-index:-1;}
+
+/* Floating Particles */
+.floating-particle{
+  position:fixed;
+  width:4px;
+  height:4px;
+  background:gold;
+  border-radius:50%;
+  pointer-events:none;
+  z-index:999;
+  box-shadow:0 0 6px rgba(255,215,0,0.8),0 0 12px rgba(255,215,0,0.4);
+  animation:floatParticle 8s linear infinite;
+  opacity:0;
+}
+
+@keyframes floatParticle{
+  0%{
+    opacity:0;
+    transform:translateY(100vh)translateX(0)scale(0);
+  }
+  10%{
+    opacity:1;
+  }
+  90%{
+    opacity:1;
+  }
+  100%{
+    opacity:0;
+    transform:translateY(-100px)translateX(100px)scale(1);
+  }
+}
+
+.moon{
+
+  width:180px;height:180px;margin:40px auto 20px;
+
+  border-radius:50%;background:white;position:relative;overflow:hidden;
+
+  box-shadow:0 0 60px rgba(255,255,255,0.9),0 0 140px rgba(255,255,255,0.5);
+
+  animation:moonPulse 3s ease-in-out infinite;
+
+  transform-origin:center;
+
+}
+
+@keyframes moonPulse{
+
+  0%,100%{
+
+    box-shadow:0 0 60px rgba(255,255,255,0.9),0 0 140px rgba(255,255,255,0.5),0 0 200px rgba(255,215,0,0.3);
+
+    transform:scale(1);
+
+  }
+
+  50%{
+
+    box-shadow:0 0 80px rgba(255,255,255,1),0 0 180px rgba(255,255,255,0.7),0 0 250px rgba(255,215,0,0.5);
+
+    transform:scale(1.02);
+
+  }
+
+}
+
+.shadow{
+
+  position:absolute;width:180px;height:180px;background:#0f2233;
+
+  border-radius:50%;left:0;transition:1s ease;
+
+}
+
+h1{
+  font-family:'Playfair Display',serif;
+  color:gold;
+  animation:titleEntrance 1s ease-out,titleShimmer 3s ease-in-out infinite 1s;
+  text-shadow:0 0 20px rgba(255,215,0,0.6),0 0 40px rgba(255,215,0,0.3);
+  transform:translateY(0);
+}
+
+@keyframes titleEntrance{
+
+  from{
+
+    opacity:0;
+
+    transform:translateY(-30px)scale(0.8);
+
+  }
+
+  to{
+
+    opacity:1;
+
+    transform:translateY(0)scale(1);
+
+  }
+
+}
+
+@keyframes titleShimmer{
+
+  0%,100%{
+
+    text-shadow:0 0 20px rgba(255,215,0,0.6),0 0 40px rgba(255,215,0,0.3);
+
+  }
+
+  50%{
+
+    text-shadow:0 0 30px rgba(255,215,0,0.9),0 0 60px rgba(255,215,0,0.5),0 0 80px rgba(255,215,0,0.2);
+
+  }
+
+}
+
+.subtitle{
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  color:gold;
+  margin-bottom:20px;
+  animation:subtitleFadeIn 1.2s ease-out 0.3s both;
+  text-shadow:0 0 15px rgba(255,215,0,0.5);
+}
+
+@keyframes subtitleFadeIn{
+
+  from{
+
+    opacity:0;
+
+    transform:translateY(20px);
+
+  }
+
+  to{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+  }
+
+}
+
+.card{
+
+  background:rgba(255,255,255,0.08);
+
+  margin:25px auto;padding:25px;width:90%;max-width:520px;
+
+  border-radius:25px;backdrop-filter:blur(12px);
+
+  box-shadow:0 0 35px rgba(255,215,0,0.25);
+
+  opacity:1;
+
+  transform:translateY(0)scale(1);
+
+  animation:cardEntrance 0.8s ease-out forwards;
+
+  transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+
+  position:relative;
+
+  overflow:hidden;
+
+}
+
+.card::before{
+
+  content:'';
+
+  position:absolute;
+
+  top:-50%;
+
+  left:-50%;
+
+  width:200%;
+
+  height:200%;
+
+  background:linear-gradient(45deg,transparent,rgba(255,215,0,0.1),transparent);
+
+  transform:rotate(45deg);
+
+  transition:all 0.6s;
+
+  opacity:0;
+
+}
+
+.card:hover::before{
+
+  opacity:1;
+
+  animation:shimmer 2s infinite;
+
+}
+
+.card:hover{
+
+  transform:translateY(-5px)scale(1.02);
+
+  box-shadow:0 10px 50px rgba(255,215,0,0.4),0 0 60px rgba(255,215,0,0.2);
+
+  border:1px solid rgba(255,215,0,0.3);
+
+}
+
+.card:nth-child(1){animation-delay:0.1s;}
+
+.card:nth-child(2){animation-delay:0.2s;}
+
+.card:nth-child(3){animation-delay:0.3s;}
+
+.card:nth-child(4){animation-delay:0.4s;}
+
+@keyframes cardEntrance{
+
+  from{
+
+    opacity:0;
+
+    transform:translateY(30px)scale(0.95);
+
+  }
+
+  to{
+
+    opacity:1;
+
+    transform:translateY(0)scale(1);
+
+  }
+
+}
+
+@keyframes shimmer{
+
+  0%{transform:translateX(-100%)translateY(-100%)rotate(45deg);}
+
+  100%{transform:translateX(100%)translateY(100%)rotate(45deg);}
+
+}
+
+.progress-bar{
+  background:rgba(255,255,255,0.2);
+  border-radius:20px;
+  height:12px;
+  overflow:hidden;
+  margin-top:10px;
+  position:relative;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.progress-fill{
+  height:100%;
+  background:linear-gradient(90deg,gold,#fff2b2,gold);
+  background-size:200% 100%;
+  width:0%;
+  border-radius:20px;
+  animation:progressFill 1.5s ease-out forwards,progressShine 2s linear infinite;
+  box-shadow:0 0 10px rgba(255,215,0,0.6),0 0 20px rgba(255,215,0,0.3);
+  position:relative;
+}
+
+.progress-fill::after{
+
+  content:'';
+
+  position:absolute;
+
+  top:0;
+
+  left:0;
+
+  right:0;
+
+  bottom:0;
+
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);
+
+  animation:progressGlow 1.5s ease-in-out infinite;
+
+}
+
+@keyframes progressFill{
+
+  from{width:0%;}
+
+}
+
+@keyframes progressShine{
+
+  0%{background-position:200% 0;}
+
+  100%{background-position:-200% 0;}
+
+}
+
+@keyframes progressGlow{
+
+  0%,100%{opacity:0;transform:translateX(-100%);}
+
+  50%{opacity:1;transform:translateX(100%);}
+
+}
+
+.button{
+
+  background:linear-gradient(45deg,gold,#fff2b2);
+
+  border:none;padding:12px 30px;border-radius:50px;
+
+  font-weight:600;cursor:pointer;margin-top:10px;
+
+  color:#1c3f5c;
+
+  font-size:16px;
+
+  transition:all 0.3s ease;
+
+  box-shadow:0 4px 15px rgba(255,215,0,0.3);
+
+  position:relative;
+
+  overflow:hidden;
+
+}
+
+.button::before{
+
+  content:'';
+
+  position:absolute;
+
+  top:50%;
+
+  left:50%;
+
+  width:0;
+
+  height:0;
+
+  border-radius:50%;
+
+  background:rgba(255,255,255,0.3);
+
+  transform:translate(-50%,-50%);
+
+  transition:width 0.6s,height 0.6s;
+
+}
+
+.button:hover::before{
+
+  width:300px;
+
+  height:300px;
+
+}
+
+.button:hover{
+
+  transform:translateY(-2px);
+
+  box-shadow:0 6px 20px rgba(255,215,0,0.5);
+
+}
+
+.button:active{
+
+  transform:translateY(0);
+
+}
+
+.dua-box{text-align:left;line-height:1.7;margin-top:15px;display:none;white-space:pre-line;}
+
+.letter{text-align:left;line-height:1.8;margin-top:20px;display:none;white-space:pre-line;}
+
+/* Modal Popup Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.modal-overlay.active {
+  display: flex;
+  opacity: 1;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-overlay.active::before{
+  content:'';
+  position:absolute;
+  width:200%;
+  height:200%;
+  background:radial-gradient(circle,rgba(255,215,0,0.1) 0%,transparent 70%);
+  animation:particleFloat 20s linear infinite;
+  pointer-events:none;
+}
+
+.modal-overlay.active::after{
+  content:'';
+  position:absolute;
+  width:150%;
+  height:150%;
+  background:radial-gradient(circle,rgba(255,255,255,0.05) 0%,transparent 60%);
+  animation:particleFloat 15s linear infinite reverse;
+  pointer-events:none;
+}
+
+@keyframes particleFloat{
+  0%{transform:translate(-50%,-50%)rotate(0deg);}
+  100%{transform:translate(-50%,-50%)rotate(360deg);}
+}
+
+.modal-overlay.closing {
+  animation: fadeOut 0.3s ease forwards;
+}
+
+.modal-content {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+  backdrop-filter: blur(20px);
+  border-radius: 30px;
+  padding: 40px;
+  max-width: 600px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  animation: modalSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-origin: center;
+  overflow: hidden;
+}
+
+.modal-content::before{
+  content:'';
+  position:absolute;
+  top:-2px;
+  left:-2px;
+  right:-2px;
+  bottom:-2px;
+  background:linear-gradient(45deg,gold,rgba(255,215,0,0.5),gold,rgba(255,215,0,0.5));
+  background-size:300% 300%;
+  border-radius:30px;
+  z-index:-1;
+  animation:borderGlow 3s ease infinite;
+  opacity:0.6;
+}
+
+@keyframes borderGlow{
+  0%,100%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+}
+
+.modal-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+  background: rgba(255, 215, 0, 0.5);
+  border-radius: 10px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+.modal-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  color: gold;
+  margin: 0;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  animation: titleGlow 3s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+  0%, 100% {
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  }
+  50% {
+    text-shadow: 0 0 30px rgba(255, 215, 0, 0.8), 0 0 40px rgba(255, 215, 0, 0.4);
+  }
+}
+
+.close-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 215, 0, 0.5);
+  color: gold;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.close-btn:hover {
+  background: rgba(255, 215, 0, 0.2);
+  transform: rotate(90deg) scale(1.1);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+}
+
+.modal-body {
+  text-align: right;
+  direction: rtl;
+  font-size: 20px;
+  line-height: 2;
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  animation: textFadeIn 0.6s ease 0.2s both;
+  position: relative;
+}
+
+.modal-body::after{
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  bottom:0;
+  background:linear-gradient(180deg,transparent 0%,rgba(255,215,0,0.05) 50%,transparent 100%);
+  pointer-events:none;
+  animation:textShimmer 3s ease-in-out infinite;
+}
+
+@keyframes textShimmer{
+  0%,100%{opacity:0;}
+  50%{opacity:1;}
+}
+
+.modal-body.arabic {
+  font-family: 'Arial', sans-serif;
+  font-size: 22px;
+}
+
+/* Letter Modal Styles */
+.letter-modal-content {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+  backdrop-filter: blur(25px);
+  border-radius: 30px;
+  padding: 50px;
+  max-width: 700px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6), 0 0 50px rgba(255, 215, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  animation: letterModalSlideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  overflow: hidden;
+}
+
+.letter-modal-content::before{
+  content:'';
+  position:absolute;
+  top:-2px;
+  left:-2px;
+  right:-2px;
+  bottom:-2px;
+  background:linear-gradient(45deg,rgba(255,215,0,0.6),rgba(255,255,255,0.3),rgba(255,215,0,0.6),rgba(255,255,255,0.3));
+  background-size:400% 400%;
+  border-radius:30px;
+  z-index:-1;
+  animation:letterBorderGlow 4s ease infinite;
+  opacity:0.5;
+}
+
+@keyframes letterBorderGlow{
+  0%,100%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+}
+
+@keyframes cardGlow{
+  0%,100%{
+    box-shadow:0 0 35px rgba(255,215,0,0.25);
+  }
+  50%{
+    box-shadow:0 0 50px rgba(255,215,0,0.4),0 0 70px rgba(255,215,0,0.2);
+  }
+}
+
+@keyframes dhikrPulse{
+  0%,100%{
+    transform:scale(1);
+    text-shadow:0 0 15px rgba(255,215,0,0.6);
+  }
+  50%{
+    transform:scale(1.05);
+    text-shadow:0 0 25px rgba(255,215,0,0.9),0 0 35px rgba(255,215,0,0.4);
+  }
+}
+
+.letter-content {
+  text-align: left;
+  line-height: 2;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 16px;
+  font-weight: 300;
+  letter-spacing: 0.3px;
+}
+
+.letter-content p {
+  margin: 15px 0;
+  opacity: 0;
+  animation: letterFadeIn 0.8s ease forwards;
+}
+
+.letter-content p:last-child,
+.letter-content p.letter-closing {
+  text-align: center;
+  font-style: italic;
+  color: gold;
+  font-size: 18px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 215, 0, 0.3);
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.letter-content p:nth-child(1) { animation-delay: 0.1s; }
+.letter-content p:nth-child(2) { animation-delay: 0.2s; }
+.letter-content p:nth-child(3) { animation-delay: 0.3s; }
+.letter-content p:nth-child(4) { animation-delay: 0.4s; }
+.letter-content p:nth-child(5) { animation-delay: 0.5s; }
+.letter-content p:nth-child(6) { animation-delay: 0.6s; }
+.letter-content p:nth-child(7) { animation-delay: 0.7s; }
+.letter-content p:nth-child(8) { animation-delay: 0.8s; }
+.letter-content p:nth-child(9) { animation-delay: 0.9s; }
+.letter-content p:nth-child(10) { animation-delay: 1.0s; }
+.letter-content p:nth-child(n+11) { animation-delay: 1.1s; }
+
+.letter-heart {
+  display: inline-block;
+  animation: heartbeat 1.5s ease-in-out infinite;
+  margin: 0 5px;
+}
+
+.letter-moon {
+  display: inline-block;
+  animation: moonGlow 2s ease-in-out infinite;
+  margin: 0 5px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.7) translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes letterModalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(30px) rotateX(10deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0) rotateX(0deg);
+  }
+}
+
+@keyframes textFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes letterFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+@keyframes moonGlow {
+  0%, 100% { 
+    transform: scale(1);
+    filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.5));
+  }
+  50% { 
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.8));
+  }
+}
+
+.laylatul-qadr{
+
+  background:radial-gradient(circle at top,#5a3e00,#2d1b00 70%) !important;
+
+}
+
+h2{
+  font-family:'Playfair Display',serif;
+  color:gold;
+  text-shadow:0 0 15px rgba(255,215,0,0.5);
+  animation:textGlow 3s ease-in-out infinite;
+}
+
+@keyframes textGlow{
+  0%,100%{
+    text-shadow:0 0 15px rgba(255,215,0,0.5);
+  }
+  50%{
+    text-shadow:0 0 25px rgba(255,215,0,0.8),0 0 35px rgba(255,215,0,0.4);
+  }
+}
+
+
+
+</style>
+
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="moon"><div class="shadow" id="moonShadow"></div></div>
+
+<h1>رمضان كريم</h1>
+
+<div class="subtitle">For Saadh 🌙</div>
+
+<div class="card">
+
+<h2 id="dayCounter"></h2>
+
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+</div>
+
+<div class="card">
+
+<h2>Dhikr of the Day</h2>
+
+<p id="dhikrText" style="font-size:24px;font-weight:600;color:gold;text-shadow:0 0 15px rgba(255,215,0,0.6);animation:dhikrPulse 2s ease-in-out infinite;"></p>
+
+</div>
+
+<div class="card">
+
+<h2>Today's Dua</h2>
+
+<button class="button" onclick="openDuaModal()">Open 🤍</button>
+
+<div class="dua-box" id="duaText"></div>
+
+</div>
+
+<!-- Dua Modal -->
+<div class="modal-overlay" id="duaModal" onclick="closeDuaModal(event)">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h2 class="modal-title">Today's Dua 🌙</h2>
+      <button class="close-btn" onclick="closeDuaModal()">&times;</button>
+    </div>
+    <div class="modal-body arabic" id="modalDuaText"></div>
+  </div>
+</div>
+
+<div class="card">
+
+<h2>A Letter For You</h2>
+
+<button class="button" onclick="openLetterModal()">Open 🌙</button>
+
+<div class="letter" id="letterContent">
+
+A Letter I May Never Have the Courage to Send
+
+I know you don’t like texting random people.
+
+And truthfully, I don’t even know you that well.
+
+But I wanted to.
+
+That’s all.
+
+You weren’t trying to be special.
+
+You weren’t trying to impress anyone.
+
+Maybe that’s exactly why you became special to me.
+
+I’m sorry if I ever disturbed you. I never meant to cross a line.
+
+I think I kept reaching out because somewhere in between those small conversations, I began to feel something I didn’t plan for.
+
+Maybe it’s just for a short while.
+
+Maybe it will pass quietly.
+
+Or maybe it will stay as one of those feelings that never fully leave.
+
+I didn’t reveal who I am because I don’t know how you would react.
+
+And I was scared.
+
+Scared that if it went wrong, I would feel embarrassed…
+
+Scared that something pure would suddenly feel foolish.
+
+But the truth is — I admire you from a distance.
+
+And I don’t even know why you.
+
+You haven’t done anything extraordinary.
+
+No grand gestures.
+
+No promises.
+
+You don’t even know I exist in this way.
+
+Yet in every crowded room, my eyes search for you.
+
+Like waves drawn back to the shore.
+
+Like stars instinctively finding the night sky.
+
+When I see you, it isn’t just your appearance that makes me pause.
+
+It’s the way you exist.
+
+Effortlessly.
+
+Quietly.
+
+Honestly.
+
+The way your hair falls carelessly.
+
+The slight tiredness in your eyes.
+
+That calmness you carry without trying.
+
+The innocence in your smile.
+
+The softness in your laugh.
+
+Some people are attractive.
+
+Some people feel like home.
+
+When I look at you… you feel like both.
+
+You don’t try to be noticed.
+
+You don’t demand attention.
+
+You just stand there… being yourself.
+
+And somehow, my heart notices you before my mind has time to stop it.
+
+I like you.
+
+Not loudly.
+
+Not dramatically.
+
+Not in a way that demands anything from you.
+
+Just quietly.
+
+You don’t know.
+
+And I don’t plan to tell you.
+
+I know my limits. I know where to stop.
+
+So I keep this feeling safe inside me.
+
+I notice the small things —
+
+The way you talk.
+
+The way you laugh.
+
+The way your eyes light up when something excites you.
+
+The way you smile at everyone so freely.
+
+You smile at friends, strangers, the whole world.
+
+And every time I see it, my heart forgets to guard itself.
+
+If your smile can make me this happy when it isn’t mine…
+
+I wonder what it would feel like if it ever was.
+
+I knew from the beginning that maybe we were impossible.
+
+That maybe you would never be mine.
+
+But hearts don’t understand logic.
+
+They don’t speak the language of reason.
+
+Mine simply flew toward you…
+
+And now it lingers there, quietly, stubbornly.
+
+I won’t chase you.
+
+I won’t confess.
+
+I won’t force a place in your life.
+
+I will simply keep noticing.
+
+Collecting the small memories.
+
+The glances.
+
+The silent moments.
+
+And if one day you ever find out who I am…
+
+Please don’t embarrass me.
+
+Please don’t make me feel guilty for feeling something sincere.
+
+Because to my eyes, you are something rare.
+
+Something gentle.
+
+Something quietly beautiful.
+
+And maybe one day, this will just become a soft memory I smile about.
+
+Until then…
+
+I’ll keep admiring you from a distance.
+
+Silently.
+
+Respectfully.
+
+Beautifully.
+
+May Allah guide you always and protect your heart on the righteous path. 🤍
+
+</div>
+
+</div>
+
+<!-- Letter Modal -->
+<div class="modal-overlay" id="letterModal" onclick="closeLetterModal(event)">
+  <div class="letter-modal-content" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h2 class="modal-title">A Letter For You <span class="letter-moon">🌙</span></h2>
+      <button class="close-btn" onclick="closeLetterModal()">&times;</button>
+    </div>
+    <div class="letter-content" id="modalLetterContent"></div>
+  </div>
+</div>
+
+<script>
+
+/* Ramadan Setup */
+
+const ramadanStart=new Date(2026,1,19);
+
+const totalDays=30;
+
+const today=new Date();
+
+const diffTime=today-ramadanStart;
+
+const day=Math.floor(diffTime/(1000*60*60*24))+1;
+// const day = 27; // TEST MODE
+
+/* 30+ Authentic Dhikr */
+
+const dhikr=[
+
+"SubhanAllah",
+
+"Alhamdulillah",
+
+"Allahu Akbar",
+
+"Astaghfirullah",
+
+"La ilaha illa Allah",
+
+"La hawla wa la quwwata illa billah",
+
+"SubhanAllahi wa bihamdihi",
+
+"SubhanAllahi al-‘Azim",
+
+"Hasbiyallahu la ilaha illa Huwa",
+
+"Allahumma salli ‘ala Muhammad",
+
+"La ilaha illa anta subhanaka inni كنت من الظالمين",
+
+"Raditu بالله ربا وبالإسلام دينا وبمحمد ﷺ نبيا",
+
+"Hasbunallahu wa ni’mal wakeel",
+
+"Ya Hayyu Ya Qayyum bi rahmatika astaghith",
+
+"SubhanAllah wa alhamdulillah wa la ilaha illa Allah wa Allahu Akbar",
+
+"Astaghfirullah wa atubu ilayh",
+
+"Allahumma a‘inni ‘ala dhikrika wa shukrika wa husni ‘ibadatika",
+
+"Ya Rahman irhamni",
+
+"Ya Ghaffar ighfir li",
+
+"Ya Rabb",
+
+"Allahumma ihdini",
+
+"Allahumma ajirni minan-nar",
+
+"Allahumma inni as’aluka al-jannah",
+
+"Ya Lateef ultuf bi",
+
+"Ya Kareem",
+
+"Allahumma barik li",
+
+"Ya Allah",
+
+"La ilaha illa Allah wahdahu la sharika lah...",
+
+"Allahumma inni as’aluka al-‘afiyah",
+
+"Allahumma inni as’aluka husnal khatimah"
+
+];
+
+/* 30 Authentic Duas */
+
+const duas=[
+
+"Rabbana atina fid-dunya hasanah wa fil-akhirati hasanah wa qina ‘adhaban-nar.",
+
+"Allahumma ballighna Ramadan.",
+
+"Rabbana taqabbal minna innaka Antas-Sami’ul-‘Alim.",
+
+"Rabbighfir li wa tub ‘alayya innaka Antat-Tawwabur-Rahim.",
+
+"Allahumma inni a‘udhu bika min ‘adhabi jahannam...",
+
+"Allahumma innaka ‘afuwwun tuhibbul ‘afwa fa‘fu ‘anni.",
+
+"Ya Muqallibal-qulub thabbit qalbi ‘ala dinik.",
+
+"Allahumma inni as’aluka al-jannah.",
+
+"Allahumma ihdini wa saddidni.",
+
+"Rabbishrah li sadri.",
+
+"Allahumma ajirni minan-nar.",
+
+"Allahumma aslih li dini.",
+
+"Allahumma inni zalamtu nafsi.",
+
+"Allahumma inni as’aluka al-‘afiyah.",
+
+"Allahumma yassir wa la tu‘assir.",
+
+"Allahumma inni as’aluka ridaka wal-jannah.",
+
+"Allahumma inni a‘udhu bika minal-hammi wal-hazan.",
+
+"Allahumma tahhir qalbi.",
+
+"Allahumma inni as’aluka rizqan tayyiban.",
+
+"Allahumma ihfaz ahlina.",
+
+"Allahumma innaka sami‘ud-dua.",
+
+"Allahumma aj‘alni min ‘utaqa’i Ramadan.",
+
+"Allahumma taqabbal siyamana.",
+
+"Allahumma aj‘al akhir kalamina la ilaha illa Allah.",
+
+"Allahumma barik lana fi Ramadan.",
+
+"Allahumma inni as’aluka hubbak.",
+
+"Allahumma inni as’aluka husnal-khatimah.",
+
+"Allahumma inni as’aluka ‘ilman nafi‘an.",
+
+"Allahumma inni as’aluka tawbah nasuha.",
+
+"Allahumma aj‘alna min al-muttaqin."
+
+];
+
+function updateMoon(day){
+
+  const shadow=document.getElementById("moonShadow");
+
+  const phase=(day/totalDays)*180;
+
+  shadow.style.left=phase-90+"px";
+
+}
+
+if(day>=1 && day<=30){
+
+  document.getElementById("dayCounter").innerText="Day "+day+" of 30 🌙";
+
+  const progressFill = document.getElementById("progressFill");
+  const targetWidth = (day/30*100);
+  
+  // Animate progress bar fill
+  setTimeout(() => {
+    progressFill.style.width = targetWidth + "%";
+  }, 500);
+
+  document.getElementById("dhikrText").innerText=dhikr[day-1];
+
+  document.getElementById("duaText").innerText=duas[day-1];
+
+  updateMoon(day);
+
+  if(day===27){document.body.classList.add("laylatul-qadr");}
+
+}
+
+function createParticles(container, count = 15) {
+  for(let i = 0; i < count; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'floating-particle';
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.animationDelay = Math.random() * 2 + 's';
+    particle.style.animationDuration = (6 + Math.random() * 4) + 's';
+    container.appendChild(particle);
+    
+    setTimeout(() => {
+      particle.remove();
+    }, 10000);
+  }
+}
+
+function openDuaModal(){
+  const modal = document.getElementById("duaModal");
+  const modalText = document.getElementById("modalDuaText");
+  const duaText = document.getElementById("duaText").innerText;
+  
+  modalText.innerText = duaText;
+  modal.classList.add("active");
+  document.body.style.overflow = "hidden";
+  
+  // Create floating particles
+  createParticles(modal, 20);
+}
+
+function closeDuaModal(event){
+  if(event && event.target !== event.currentTarget && event.target.className !== "close-btn") return;
+  
+  const modal = document.getElementById("duaModal");
+  modal.classList.add("closing");
+  setTimeout(() => {
+    modal.classList.remove("active", "closing");
+    document.body.style.overflow = "auto";
+  }, 300);
+}
+
+function openLetterModal(){
+  if(day === 27){
+    const modal = document.getElementById("letterModal");
+    const modalContent = document.getElementById("modalLetterContent");
+    const letterText = document.getElementById("letterContent").innerText;
+    
+    // Format letter with paragraphs for animation - split by double newlines or single newlines for short lines
+    let paragraphs = letterText.split(/\n\n+/).filter(p => p.trim());
+    // If no double newlines, split by single newlines for short sentences
+    if(paragraphs.length === 1) {
+      paragraphs = letterText.split('\n').filter(p => p.trim() && p.trim().length > 0);
+    }
+    
+    modalContent.innerHTML = paragraphs.map((p, index) => {
+      // Replace emojis with animated spans
+      let formatted = p.trim()
+        .replace(/🤍/g, '<span class="letter-heart">🤍</span>')
+        .replace(/🌙/g, '<span class="letter-moon">🌙</span>');
+      // Add staggered animation delay
+      const delay = Math.min(0.1 + (index * 0.05), 1.5);
+      // Check if this is the last paragraph (closing line)
+      const isLast = index === paragraphs.length - 1;
+      const className = isLast ? ' class="letter-closing"' : '';
+      return `<p${className} style="animation-delay: ${delay}s;">${formatted}</p>`;
+    }).join('');
+    
+    modal.classList.add("active");
+    document.body.style.overflow = "hidden";
+    
+    // Create floating particles for letter
+    createParticles(modal, 25);
+  } else {
+    // Create a beautiful alert-style notification
+    const daysLeft = 27 - day;
+    const message = daysLeft > 0 
+      ? `This letter opens on the 27th night 🌙\n\n${daysLeft} day${daysLeft > 1 ? 's' : ''} remaining...`
+      : "This letter opens on the 27th night 🌙";
+    
+    // Create a temporary modal for the message
+    const tempModal = document.createElement("div");
+    tempModal.className = "modal-overlay active";
+    tempModal.innerHTML = `
+      <div class="modal-content" style="max-width: 400px; text-align: center;">
+        <div class="modal-header">
+          <h2 class="modal-title">🌙</h2>
+          <button class="close-btn" onclick="this.closest('.modal-overlay').remove(); document.body.style.overflow='auto';">&times;</button>
+        </div>
+        <div class="modal-body" style="text-align: center; direction: ltr; white-space: pre-line; padding: 20px;">
+          ${message}
+        </div>
+      </div>
+    `;
+    document.body.appendChild(tempModal);
+    document.body.style.overflow = "hidden";
+    
+    tempModal.onclick = function(e) {
+      if(e.target === tempModal) {
+        tempModal.remove();
+        document.body.style.overflow = "auto";
+      }
+    };
+  }
+}
+
+function closeLetterModal(event){
+  if(event && event.target !== event.currentTarget && event.target.className !== "close-btn") return;
+  
+  const modal = document.getElementById("letterModal");
+  modal.classList.add("closing");
+  setTimeout(() => {
+    modal.classList.remove("active", "closing");
+    document.body.style.overflow = "auto";
+  }, 300);
+}
+
+/* Twinkling Stars */
+
+const canvas=document.getElementById("stars");
+
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+
+canvas.height=window.innerHeight;
+
+let stars=[];
+
+for(let i=0;i<200;i++){
+
+  stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.5,o:Math.random()});
+
+}
+
+function drawStars(){
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  stars.forEach(s=>{
+
+    ctx.beginPath();
+
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+
+    ctx.fillStyle="rgba(255,255,255,"+s.o+")";
+
+    ctx.fill();
+
+    s.o+=(Math.random()-0.5)*0.05;
+
+    if(s.o<0) s.o=0;
+
+    if(s.o>1) s.o=1;
+
+  });
+
+  requestAnimationFrame(drawStars);
+
+}
+
+drawStars();
+
+// Add continuous floating particles in background
+function createBackgroundParticles() {
+  setInterval(() => {
+    if(document.querySelectorAll('.floating-particle').length < 10) {
+      const particle = document.createElement('div');
+      particle.className = 'floating-particle';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.animationDelay = '0s';
+      particle.style.animationDuration = (8 + Math.random() * 4) + 's';
+      document.body.appendChild(particle);
+      
+      setTimeout(() => {
+        if(particle.parentNode) {
+          particle.remove();
+        }
+      }, 12000);
+    }
+  }, 2000);
+}
+
+createBackgroundParticles();
+
+// Add scroll-triggered card glow effect
+const observerOptions = {
+  threshold: 0.3,
+  rootMargin: '0px'
+};
+
+const cardObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.style.animation = 'cardGlow 2s ease-in-out';
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.card').forEach(card => {
+  cardObserver.observe(card);
+});
+
+// Keyboard support for closing modals
+document.addEventListener('keydown', function(e) {
+  if(e.key === 'Escape') {
+    const duaModal = document.getElementById("duaModal");
+    const letterModal = document.getElementById("letterModal");
+    
+    if(duaModal && duaModal.classList.contains("active")) {
+      closeDuaModal();
+    }
+    if(letterModal && letterModal.classList.contains("active")) {
+      closeLetterModal();
+    }
+    
+    // Close any temporary modals
+    const tempModals = document.querySelectorAll('.modal-overlay.active');
+    tempModals.forEach(modal => {
+      if(modal.id !== 'duaModal' && modal.id !== 'letterModal') {
+        modal.remove();
+        document.body.style.overflow = "auto";
+      }
+    });
+  }
+});
+
+</script>
+
+</body>
+
+</html>
