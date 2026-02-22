@@ -20,11 +20,21 @@ body{
 
   font-family:'Poppins',sans-serif;
 
-  background:radial-gradient(circle at top,#1c3f5c,#0f2233 70%);
+  background-color:#0f2233;
 
-  background-size:200% 200%;
+  background-image:radial-gradient(circle at top,#1c3f5c,#0f2233 70%);
 
-  animation:gradientShift 15s ease infinite;
+  background-repeat:no-repeat;
+
+  background-attachment:fixed;
+
+  background-size:cover;
+
+  background-position:center top;
+
+  min-height:100vh;
+
+  width:100%;
 
   color:white;
 
@@ -35,6 +45,16 @@ body{
   transition:1s ease;
 
   position:relative;
+
+}
+
+@media (min-width: 768px) {
+
+  body{
+
+    background-size:cover;
+
+  }
 
 }
 
@@ -57,7 +77,7 @@ canvas{position:fixed;top:0;left:0;z-index:-1;}
   border-radius:50%;
   pointer-events:none;
   z-index:999;
-  box-shadow:0 0 6px rgba(255,215,0,0.8),0 0 12px rgba(255,215,0,0.4);
+  box-shadow:0 0 4px rgba(255,215,0,0.7),0 0 8px rgba(255,215,0,0.35);
   animation:floatParticle 8s linear infinite;
   opacity:0;
 }
@@ -65,17 +85,23 @@ canvas{position:fixed;top:0;left:0;z-index:-1;}
 @keyframes floatParticle{
   0%{
     opacity:0;
-    transform:translateY(100vh)translateX(0)scale(0);
+    transform:translateY(100vh)translateX(0)scale(0.7);
   }
-  10%{
-    opacity:1;
+  20%{
+    opacity:0.9;
   }
-  90%{
-    opacity:1;
+  80%{
+    opacity:0.9;
   }
   100%{
     opacity:0;
-    transform:translateY(-100px)translateX(100px)scale(1);
+    transform:translateY(-80px)translateX(60px)scale(1);
+  }
+}
+
+@media (max-width: 768px){
+  .floating-particle{
+    display:none;
   }
 }
 
@@ -86,8 +112,6 @@ canvas{position:fixed;top:0;left:0;z-index:-1;}
   border-radius:50%;background:white;position:relative;overflow:hidden;
 
   box-shadow:0 0 60px rgba(255,255,255,0.9),0 0 140px rgba(255,255,255,0.5);
-
-  animation:moonPulse 3s ease-in-out infinite;
 
   transform-origin:center;
 
@@ -124,7 +148,7 @@ canvas{position:fixed;top:0;left:0;z-index:-1;}
 h1{
   font-family:'Playfair Display',serif;
   color:gold;
-  animation:titleEntrance 1s ease-out,titleShimmer 3s ease-in-out infinite 1s;
+  animation:titleEntrance 0.6s ease-out;
   text-shadow:0 0 20px rgba(255,215,0,0.6),0 0 40px rgba(255,215,0,0.3);
   transform:translateY(0);
 }
@@ -149,28 +173,13 @@ h1{
 
 }
 
-@keyframes titleShimmer{
-
-  0%,100%{
-
-    text-shadow:0 0 20px rgba(255,215,0,0.6),0 0 40px rgba(255,215,0,0.3);
-
-  }
-
-  50%{
-
-    text-shadow:0 0 30px rgba(255,215,0,0.9),0 0 60px rgba(255,215,0,0.5),0 0 80px rgba(255,215,0,0.2);
-
-  }
-
-}
 
 .subtitle{
   font-family:'Playfair Display',serif;
   font-size:22px;
   color:gold;
   margin-bottom:20px;
-  animation:subtitleFadeIn 1.2s ease-out 0.3s both;
+  animation:subtitleFadeIn 0.6s ease-out 0.2s both;
   text-shadow:0 0 15px rgba(255,215,0,0.5);
 }
 
@@ -208,9 +217,9 @@ h1{
 
   transform:translateY(0)scale(1);
 
-  animation:cardEntrance 0.8s ease-out forwards;
+  animation:cardEntrance 0.5s ease-out forwards;
 
-  transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  transition:transform 0.2s ease,box-shadow 0.2s ease;
 
   position:relative;
 
@@ -244,19 +253,15 @@ h1{
 
 .card:hover::before{
 
-  opacity:1;
-
-  animation:shimmer 2s infinite;
+  opacity:0;
 
 }
 
 .card:hover{
 
-  transform:translateY(-5px)scale(1.02);
+  transform:translateY(-2px);
 
-  box-shadow:0 10px 50px rgba(255,215,0,0.4),0 0 60px rgba(255,215,0,0.2);
-
-  border:1px solid rgba(255,215,0,0.3);
+  box-shadow:0 5px 25px rgba(255,215,0,0.3);
 
 }
 
@@ -288,13 +293,6 @@ h1{
 
 }
 
-@keyframes shimmer{
-
-  0%{transform:translateX(-100%)translateY(-100%)rotate(45deg);}
-
-  100%{transform:translateX(100%)translateY(100%)rotate(45deg);}
-
-}
 
 .progress-bar{
   background:rgba(255,255,255,0.2);
@@ -455,30 +453,6 @@ h1{
   animation: fadeIn 0.3s ease;
 }
 
-.modal-overlay.active::before{
-  content:'';
-  position:absolute;
-  width:200%;
-  height:200%;
-  background:radial-gradient(circle,rgba(255,215,0,0.1) 0%,transparent 70%);
-  animation:particleFloat 20s linear infinite;
-  pointer-events:none;
-}
-
-.modal-overlay.active::after{
-  content:'';
-  position:absolute;
-  width:150%;
-  height:150%;
-  background:radial-gradient(circle,rgba(255,255,255,0.05) 0%,transparent 60%);
-  animation:particleFloat 15s linear infinite reverse;
-  pointer-events:none;
-}
-
-@keyframes particleFloat{
-  0%{transform:translate(-50%,-50%)rotate(0deg);}
-  100%{transform:translate(-50%,-50%)rotate(360deg);}
-}
 
 .modal-overlay.closing {
   animation: fadeOut 0.3s ease forwards;
@@ -501,25 +475,6 @@ h1{
   overflow: hidden;
 }
 
-.modal-content::before{
-  content:'';
-  position:absolute;
-  top:-2px;
-  left:-2px;
-  right:-2px;
-  bottom:-2px;
-  background:linear-gradient(45deg,gold,rgba(255,215,0,0.5),gold,rgba(255,215,0,0.5));
-  background-size:300% 300%;
-  border-radius:30px;
-  z-index:-1;
-  animation:borderGlow 3s ease infinite;
-  opacity:0.6;
-}
-
-@keyframes borderGlow{
-  0%,100%{background-position:0% 50%;}
-  50%{background-position:100% 50%;}
-}
 
 .modal-content::-webkit-scrollbar {
   width: 8px;
@@ -550,16 +505,6 @@ h1{
   color: gold;
   margin: 0;
   text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
-  animation: titleGlow 3s ease-in-out infinite;
-}
-
-@keyframes titleGlow {
-  0%, 100% {
-    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
-  }
-  50% {
-    text-shadow: 0 0 30px rgba(255, 215, 0, 0.8), 0 0 40px rgba(255, 215, 0, 0.4);
-  }
 }
 
 .close-btn {
@@ -596,22 +541,6 @@ h1{
   position: relative;
 }
 
-.modal-body::after{
-  content:'';
-  position:absolute;
-  top:0;
-  left:0;
-  right:0;
-  bottom:0;
-  background:linear-gradient(180deg,transparent 0%,rgba(255,215,0,0.05) 50%,transparent 100%);
-  pointer-events:none;
-  animation:textShimmer 3s ease-in-out infinite;
-}
-
-@keyframes textShimmer{
-  0%,100%{opacity:0;}
-  50%{opacity:1;}
-}
 
 .modal-body.arabic {
   font-family: 'Arial', sans-serif;
@@ -635,45 +564,8 @@ h1{
   overflow: hidden;
 }
 
-.letter-modal-content::before{
-  content:'';
-  position:absolute;
-  top:-2px;
-  left:-2px;
-  right:-2px;
-  bottom:-2px;
-  background:linear-gradient(45deg,rgba(255,215,0,0.6),rgba(255,255,255,0.3),rgba(255,215,0,0.6),rgba(255,255,255,0.3));
-  background-size:400% 400%;
-  border-radius:30px;
-  z-index:-1;
-  animation:letterBorderGlow 4s ease infinite;
-  opacity:0.5;
-}
 
-@keyframes letterBorderGlow{
-  0%,100%{background-position:0% 50%;}
-  50%{background-position:100% 50%;}
-}
 
-@keyframes cardGlow{
-  0%,100%{
-    box-shadow:0 0 35px rgba(255,215,0,0.25);
-  }
-  50%{
-    box-shadow:0 0 50px rgba(255,215,0,0.4),0 0 70px rgba(255,215,0,0.2);
-  }
-}
-
-@keyframes dhikrPulse{
-  0%,100%{
-    transform:scale(1);
-    text-shadow:0 0 15px rgba(255,215,0,0.6);
-  }
-  50%{
-    transform:scale(1.05);
-    text-shadow:0 0 25px rgba(255,215,0,0.9),0 0 35px rgba(255,215,0,0.4);
-  }
-}
 
 .letter-content {
   text-align: left;
@@ -807,17 +699,8 @@ h2{
   font-family:'Playfair Display',serif;
   color:gold;
   text-shadow:0 0 15px rgba(255,215,0,0.5);
-  animation:textGlow 3s ease-in-out infinite;
 }
 
-@keyframes textGlow{
-  0%,100%{
-    text-shadow:0 0 15px rgba(255,215,0,0.5);
-  }
-  50%{
-    text-shadow:0 0 25px rgba(255,215,0,0.8),0 0 35px rgba(255,215,0,0.4);
-  }
-}
 
 
 
@@ -847,7 +730,7 @@ h2{
 
 <h2>Dhikr of the Day</h2>
 
-<p id="dhikrText" style="font-size:24px;font-weight:600;color:gold;text-shadow:0 0 15px rgba(255,215,0,0.6);animation:dhikrPulse 2s ease-in-out infinite;"></p>
+<p id="dhikrText" style="font-size:24px;font-weight:600;color:gold;text-shadow:0 0 15px rgba(255,215,0,0.6);"></p>
 
 </div>
 
@@ -1248,19 +1131,8 @@ if(day>=1 && day<=30){
 
 }
 
-function createParticles(container, count = 15) {
-  for(let i = 0; i < count; i++) {
-    const particle = document.createElement('div');
-    particle.className = 'floating-particle';
-    particle.style.left = Math.random() * 100 + '%';
-    particle.style.animationDelay = Math.random() * 2 + 's';
-    particle.style.animationDuration = (6 + Math.random() * 4) + 's';
-    container.appendChild(particle);
-    
-    setTimeout(() => {
-      particle.remove();
-    }, 10000);
-  }
+function createParticles(container, count = 0) {
+  // Particles disabled for performance
 }
 
 function openDuaModal(){
@@ -1272,8 +1144,8 @@ function openDuaModal(){
   modal.classList.add("active");
   document.body.style.overflow = "hidden";
   
-  // Create floating particles
-  createParticles(modal, 20);
+  // Create floating particles (reduced for performance)
+  createParticles(modal, 8);
 }
 
 function closeDuaModal(event){
@@ -1316,8 +1188,8 @@ function openLetterModal(){
     modal.classList.add("active");
     document.body.style.overflow = "hidden";
     
-    // Create floating particles for letter
-    createParticles(modal, 25);
+    // Create floating particles for letter (reduced for performance)
+    createParticles(modal, 10);
   } else {
     // Create a beautiful alert-style notification
     const daysLeft = 27 - day;
@@ -1374,33 +1246,44 @@ canvas.height=window.innerHeight;
 
 let stars=[];
 
-for(let i=0;i<200;i++){
+const starCount=window.innerWidth<768?120:200;
 
-  stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.5,o:Math.random()});
+for(let i=0;i<starCount;i++){
+
+  stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.2,o:Math.random()});
 
 }
 
-function drawStars(){
+let lastFrameTime=0;
+const frameInterval=100;
 
-  ctx.clearRect(0,0,canvas.width,canvas.height);
+function drawStars(timestamp){
 
-  stars.forEach(s=>{
+  if(timestamp-lastFrameTime>=frameInterval){
 
-    ctx.beginPath();
+    ctx.clearRect(0,0,canvas.width,canvas.height);
 
-    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    stars.forEach(s=>{
 
-    ctx.fillStyle="rgba(255,255,255,"+s.o+")";
+      ctx.beginPath();
 
-    ctx.fill();
+      ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
 
-    s.o+=(Math.random()-0.5)*0.05;
+      ctx.fillStyle="rgba(255,255,255,"+s.o+")";
 
-    if(s.o<0) s.o=0;
+      ctx.fill();
 
-    if(s.o>1) s.o=1;
+      s.o+=(Math.random()-0.5)*0.03;
 
-  });
+      if(s.o<0) s.o=0;
+
+      if(s.o>1) s.o=1;
+
+    });
+
+    lastFrameTime=timestamp;
+
+  }
 
   requestAnimationFrame(drawStars);
 
@@ -1409,44 +1292,9 @@ function drawStars(){
 drawStars();
 
 // Add continuous floating particles in background
-function createBackgroundParticles() {
-  setInterval(() => {
-    if(document.querySelectorAll('.floating-particle').length < 10) {
-      const particle = document.createElement('div');
-      particle.className = 'floating-particle';
-      particle.style.left = Math.random() * 100 + '%';
-      particle.style.animationDelay = '0s';
-      particle.style.animationDuration = (8 + Math.random() * 4) + 's';
-      document.body.appendChild(particle);
-      
-      setTimeout(() => {
-        if(particle.parentNode) {
-          particle.remove();
-        }
-      }, 12000);
-    }
-  }, 2000);
-}
+// Background particles disabled for performance
 
-createBackgroundParticles();
-
-// Add scroll-triggered card glow effect
-const observerOptions = {
-  threshold: 0.3,
-  rootMargin: '0px'
-};
-
-const cardObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if(entry.isIntersecting) {
-      entry.target.style.animation = 'cardGlow 2s ease-in-out';
-    }
-  });
-}, observerOptions);
-
-document.querySelectorAll('.card').forEach(card => {
-  cardObserver.observe(card);
-});
+// Card glow animation disabled for performance
 
 // Keyboard support for closing modals
 document.addEventListener('keydown', function(e) {
